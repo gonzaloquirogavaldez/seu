@@ -1,0 +1,376 @@
+/*--- Components ---*/
+/* CSS */
+/* FONT */
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,200i,300,300i,400,400i,600,600i,700,700i,900,900i");
+/* GENERAL */
+body {
+  font-family: 'Source Sans Pro', sans-serif;
+  color: #333; }
+
+.top-bar {
+  background: #333233;
+  padding: 8px 0;
+  color: #FFF;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px; }
+  .top-bar ul {
+    margin: 0;
+    float: right; }
+    .top-bar ul li {
+      display: block;
+      float: left; }
+      .top-bar ul li:nth-child(2) {
+        padding: 0 7px; }
+  .top-bar p {
+    margin: 0; }
+
+header {
+  margin-top: 40px; }
+  header .logo {
+    display: block;
+    margin: 0 auto;
+    width: 288px; }
+
+.navbar {
+  margin-top: 60px; }
+  .navbar li a {
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px; }
+    .navbar li a:hover, .navbar li a:focus, .navbar li a:active {
+      background: transparent;
+      color: #999; }
+
+.navbar-toggle .icon-bar {
+  background: #333; }
+
+.titulo {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  text-align: center;
+  text-transform: uppercase; }
+
+.bajada {
+  text-align: center;
+  font-size: 18px;
+  font-weight: lighter;
+  letter-spacing: 1px;
+  margin-bottom: 30px; }
+
+.circulos {
+  display: table;
+  margin: 0 auto; }
+  .circulos .circulo {
+    width: 6px;
+    height: 6px;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    background: #333;
+    float: left;
+    margin-right: 2px; }
+
+.label {
+  border-radius: 0px;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: .2em 1.5em .3em; }
+  .label.gastronomia {
+    background: #a9d42d; }
+  .label.medicina {
+    background: #7d077e; }
+  .label.laboral {
+    background: #64277e; }
+  .label.escolar {
+    background: #76c9d2; }
+  .label.seguridad {
+    background: #f09d2d; }
+  .label.todas {
+    background: #333; }
+
+/* COVERLINE */
+#coverline .descripcion {
+  text-align: center;
+  font-size: 25px;
+  padding: 95px 120px;
+  font-weight: lighter; }
+
+/* AREAS */
+#areas {
+  padding: 95px 0; }
+  #areas .bajada {
+    margin-bottom: 40px; }
+  #areas ul {
+    text-align: center; }
+    #areas ul h3 {
+      font-size: 22px;
+      font-weight: 600; }
+    #areas ul p {
+      line-height: 35px;
+      font-size: 18px;
+      font-weight: lighter;
+      padding: 0 20px; }
+  #areas .btn {
+    margin-top: 60px; }
+
+/* PRODUCTOS DESTACADOS */
+#productos-destacados {
+  padding: 95px 0; }
+  #productos-destacados .bajada {
+    margin-bottom: 60px; }
+  #productos-destacados .producto {
+    position: relative; }
+  #productos-destacados .descripcion-producto {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 30px 0 20px 0; }
+  #productos-destacados .label {
+    position: relative;
+    top: -10px;
+    display: table;
+    margin: 0 auto;
+    border-radius: 0px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: .2em 1.5em .3em; }
+    #productos-destacados .label.gastronomia {
+      background: #a9d42d; }
+    #productos-destacados .label.medicina {
+      background: #7d077e; }
+    #productos-destacados .label.laboral {
+      background: #64277e; }
+    #productos-destacados .label.escolar {
+      background: #7d077e; }
+
+/* COTIZACION */
+#cotizacion {
+  padding: 95px 0; }
+#borde{
+   padding: 35px 55px 55px 55px;
+  border: 2px dashed;
+   border-radius: 35px;
+}
+form {
+  margin-top: 20px; }
+  form label {
+    font-size: 18px;
+    font-weight: lighter; }
+  form input[type="text"], form input[type="email"] {
+    border-radius: 0 !important;
+    border: 1px solid #211915 !important;
+    height: 42px; }
+  form textarea {
+    resize: none;
+    border-radius: 0 !important;
+    border: 1px solid #211915 !important;
+    height: 160px !important; }
+
+/* CONTACTO */
+#contacto {
+  padding: 95px 0;
+  text-align: center; }
+  #contacto .titulo {
+    margin-bottom: 50px; }
+  #contacto p {
+    font-weight: 600;
+    font-size: 25px; }
+
+/* FOOTER */
+footer {
+  background: #333;
+  padding: 70px 0; }
+  footer .nav {
+    display: table;
+    margin: 0 auto; }
+    footer .nav li a {
+      text-transform: uppercase;
+      color: #FFF;
+      font-size: 12px;
+      letter-spacing: 1px; }
+      footer .nav li a:hover, footer .nav li a:active, footer .nav li a:focus {
+        color: #CCC;
+        background: transparent; }
+  footer .logo-blanco {
+    display: table;
+    margin: 100px auto 40px;
+    width: 220px; }
+  footer p {
+    color: #FFF;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 1px; }
+
+/* BOTONES */
+.btn {
+  border-radius: 20px;
+  border: 0;
+  padding: 10px 80px;
+  color: #FFF;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-transition: background 0.5s ease-out;
+  -moz-transition: background 0.5s ease-out;
+  -o-transition: background 0.5s ease-out;
+  transition: background 0.5s ease-out; }
+  .btn.cotizar {
+    display: block;
+    margin: 0 auto;
+    background: #ff6e40;
+    position: fixed;
+    bottom: 30px;
+    right: 30px; }
+    .btn.cotizar:hover, .btn.cotizar:active, .btn.cotizar:focus {
+      color: #FFF;
+      text-decoration: none;
+      background: #fb8661; }
+  .btn.enviar {
+    display: block;
+    margin: 0 auto;
+    background: #333; }
+    .btn.enviar:hover, .btn.enviar:active, .btn.enviar:focus {
+      color: #FFF;
+      text-decoration: none;
+      background: #545454; }
+  .btn.consultar {
+    padding: 10px 50px;
+    display: table;
+    margin: 0 auto;
+    background: #333; }
+    .btn.consultar:hover, .btn.consultar:active, .btn.consultar:focus {
+      color: #FFF;
+      text-decoration: none;
+      background: #545454; }
+
+/* CATALOGO */
+.filter-section h1 {
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 30px; }
+
+/* RESPONSIVE */
+@media (min-width: 768px) {
+  footer .nav-justified > li {
+    width: initial; } }
+@media (max-width: 768px) {
+  #coverline .descripcion {
+    font-size: 22px;
+    padding: 75px 0px; } }
+@media (max-width: 990px) {
+  #productos-destacados .btn.consultar {
+    margin-bottom: 60px; }
+
+  .carousel-inner > .item > img {
+    max-width: initial;
+    max-height: 300px; } }
+/* FLEXISEL */
+.clearout {
+  height: 20px;
+  clear: both; }
+
+#flexiselDemo1, #flexiselDemo2, #flexiselDemo3 {
+  display: none; }
+
+.nbs-flexisel-container {
+  position: relative;
+  max-width: 100%; }
+
+.nbs-flexisel-ul {
+  position: relative;
+  width: 99999px;
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+  text-align: center; }
+
+.nbs-flexisel-inner {
+  position: relative;
+  overflow: hidden;
+  float: left;
+  width: 100%; }
+
+.nbs-flexisel-item {
+  float: left;
+  margin: 0px;
+  padding: 0px;
+  cursor: pointer;
+  position: relative;
+  line-height: 0px; }
+
+.nbs-flexisel-item img {
+  max-width: 250px;
+  cursor: pointer;
+  position: relative;
+  margin-top: 10px;
+  margin-bottom: 10px; }
+
+/*** Navigation ***/
+.nbs-flexisel-nav-left,
+.nbs-flexisel-nav-right {
+  padding: 5px 10px;
+  border-radius: 15px;
+  -moz-border-radius: 15px;
+  -webkit-border-radius: 15px;
+  position: absolute;
+  cursor: pointer;
+  z-index: 4;
+  top: 40%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff; }
+
+.nbs-flexisel-nav-left {
+  left: 10px; }
+
+.nbs-flexisel-nav-left:before {
+  content: "<"; }
+
+.nbs-flexisel-nav-left.disabled {
+  opacity: 0.4; }
+
+.nbs-flexisel-nav-right {
+  right: 5px; }
+
+.nbs-flexisel-nav-right:before {
+  content: ">"; }
+
+.nbs-flexisel-nav-right.disabled {
+  opacity: 0.4; }
+
+/*# sourceMappingURL=main.css.map */
+
+/*------------------------------------- Agregados Gonza ----------------------*/
+.text-resaltado:hover{
+color: yellow;
+}
+
+p.dashed {border-style: dashed;}
+
+.tituloSlider{
+  font-size: 50px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px #000000;
+
+}
+.subTituloSlider{
+  font-size: 25px;  
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px #000000;
+  line-height: 2px;
+}
+  

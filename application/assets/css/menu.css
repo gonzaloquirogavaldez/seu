@@ -1,0 +1,144 @@
+/* Main menu */
+ 
+#menu
+{
+	width: 920px;
+	margin: auto 0;
+	list-style: none;  
+	-moz-border-radius: 50px;
+	-ms-border-radius: 50px;
+	-webkit-border-radius: 50px;
+	border-radius: 50px;
+		z-index: 99999;	
+}
+#menu li
+{
+	float: left;
+	padding: 0;
+	position: relative;
+	line-height: 0;
+	background: #111 url(../img/menu/mw_menu_normal_bg.png) repeat-x;
+		z-index: 99999;
+}
+
+ #menu a 
+{
+	float: left;
+	height: 25px;
+	padding: 0 15px;
+	color: #000;
+	font: normal 12px/25px Arial, Helvetica;
+	text-decoration: none;
+}
+ #menu li:hover > a
+{
+	background:#D2B897;
+	color: #000;
+}
+ *html #menu li a:hover /* IE6 */
+{
+	background:#D2B897;
+	color: #000;
+}
+ #menu li:hover > ul
+{
+	display: block;
+}
+ /* Sub-menu */
+ #menu ul
+{
+    list-style: none;
+    margin: 0;
+    padding: 0;    
+    display: none;
+    position: absolute;
+    top: 25px;
+    left: 0;
+		z-index: 99999;
+    background: #F6E8D6;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+ #menu ul ul
+{
+	top: 0;
+	left: 150px;
+		z-index:99999;
+}
+ #menu ul li
+{
+    float: none;
+    margin: 0;
+    padding: 0;
+    display: block; 
+	border-top:1px solid gray;
+    background: #F6E8D6;
+		z-index: 99999;
+} 
+#menu ul a
+{    
+    padding: 10px;
+	height: 10px;
+	width: auto;
+	height: auto;
+    line-height: 1;
+    display: block;
+    white-space: nowrap;
+    float: none;
+	text-transform: none;
+}
+ *html #menu ul a /* IE6 */
+{    
+	height: 10px;
+}
+ *:first-child+html #menu ul a /* IE7 */
+{    
+	height: 10px;
+}
+ #menu ul a:hover
+{
+	background:#D2B897;
+}
+ #menu ul li:first-child > a:after
+{
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: -8px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid #444;
+}
+ #menu ul li:first-child a:hover:after
+{
+    border-bottom-color: #444; 
+}
+#menu li ul li ul {
+	left:265px;
+}
+
+#menu li ul li .alumnos
+{
+	left: 337px;
+}
+#menu li ul li ul li{
+	border:none;
+}
+#menu li ul li ul li:first-child > a:after{
+	border:none;
+}
+/* Clear floated elements */
+#menu:after
+{
+	visibility: hidden;
+	display: block;
+	font-size: 0;
+	content: " ";
+	clear: both;
+	height: 0;
+}
+ 
+* html #menu             { zoom: 1; } /* IE6 */
+*:first-child+html #menu { zoom: 1; } /* IE7 */

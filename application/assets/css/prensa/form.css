@@ -1,0 +1,43 @@
+/*Nueva Noticia Form*/
+#form{
+	width:915px;
+	margin:auto;
+	text-align:left;
+}
+#form label {
+	float: left;
+	text-align: left;
+	margin: 5px 10px 5px 0;
+	width: 500px;
+}
+#form input {
+	margin-right: 10px;
+	width: 500px;
+}
+#form textarea {
+	margin-right: 10px;
+	width: 500px;
+	height: 200px;
+	resize:none;
+}
+#form .notes{
+	background:#f6e8d6;
+	float:right;
+	border:1px solid grey;
+	width:200px;
+	height:auto;
+	padding:5px;
+}
+form fieldset div.notes h4 {
+	font-size:120%;
+	text-align:center;
+}
+
+#form  .submit{
+	margin-top:10px;
+	width: auto;
+}
+
+#form select{
+	width:500px;
+}

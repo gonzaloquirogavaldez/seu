@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendario Académico - UNSL - Año 2025</title>
+  <style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ddd;padding:10px;text-align:center}th{background:#f2f2f2}.libre{background:#c8e6c9}.ocupado{background:#ffcdd2}</style>
+</head>
+<body>
+  <h2>Calendario Académico - UNSL - Año 2025</h2>
+  <div>
+    <label for="sala">Sala:</label>
+    <select id="sala"><option value="AUDITORIO">Auditorio Mauricio López</option><option value="MICROCINE">Microcine</option></select>
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha" value="2025-01-01" min="2025-01-01" max="2025-12-31">
+    <button onclick="guardarCambios()">Guardar Cambios</button>
+  </div>
+  <div id="calendario"></div>
+  <script>
+    const horas = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+    const calendario = document.getElementById("calendario");
+    const salaInput = document.getElementById("sala");
+    const fechaInput = document.getElementById("fecha");
+    let cambios = [];
+
+    async function obtenerEstados() {
+      const sala = salaInput.value;
+      const fecha = fechaInput.value;
+      const res = await fetch(`index.php/menu/obtener_reservas?sala=${sala}&fecha=${fecha}`);
+      const datos = await res.json();
+      const estados = {};
+      datos.forEach(r => estados[r.hora] = r.estado);
+      return estados;
+    }
+
+    async function render() {
+      calendario.innerHTML = "";
+      const estados = await obtenerEstados();
+      const tabla = document.createElement("table");
+      const thead = tabla.insertRow();
+      thead.innerHTML = "<th>Hora</th><th>Estado</th>";
+      horas.forEach(h => {
+        const fila = tabla.insertRow();
+        fila.insertCell().innerText = h;
+        const celda = fila.insertCell();
+        const estado = estados[h] || "libre";
+        celda.className = estado;
+        celda.innerText = estado.charAt(0).toUpperCase() + estado.slice(1);
+        celda.onclick = () => toggle(celda, h);
+      });
+      calendario.appendChild(tabla);
+    }
+
+    function toggle(celda, hora) {
+      const sala = salaInput.value;
+      const fecha = fechaInput.value;
+      const nuevo = celda.className === "libre" ? "ocupado" : "libre";
+      celda.className = nuevo;
+      celda.innerText = nuevo.charAt(0).toUpperCase() + nuevo.slice(1);
+      cambios = cambios.filter(c => !(c.sala === sala && c.fecha === fecha && c.hora === hora));
+      cambios.push({sala, fecha, hora, estado: nuevo});
+    }
+
+    async function guardarCambios() {
+      if (cambios.length === 0) return alert("No hay cambios para guardar.");
+      const res = await fetch("index.php/menu/guardar_reservas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cambios)
+      });
+      if (res.ok) {
+        alert("Cambios guardados correctamente.");
+        cambios = [];
+      } else {
+        alert("Error al guardar los cambios.");
+      }
+    }
+
+    fechaInput.addEventListener("change", render);
+    salaInput.addEventListener("change", render);
+    window.onload = render;
+  </script>
+</body>
+</html>

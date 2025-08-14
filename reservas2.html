@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendario del Centro Cultural UNSL</title>
+  <style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #ddd;padding:10px;text-align:center}th{background:#f2f2f2}.libre{background:#c8e6c9}.ocupado{background:#ffcdd2}</style>
+</head>
+<body>
+  <h2>Calendario del Centro Cultural UNSL</h2>
+  <div>
+    <label for="sala">Sala:</label>
+    <select id="sala"><option value="AUDITORIO">Auditorio Mauricio López</option><option value="MICROCINE">Microcine</option></select>
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha" value="2025-01-01" min="2025-01-01" max="2025-12-31">
+  </div>
+  <div id="calendario"></div>
+  <script>
+    const horas = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+    const calendario = document.getElementById("calendario");
+    const salaInput = document.getElementById("sala");
+    const fechaInput = document.getElementById("fecha");
+
+    async function obtenerEstados() {
+  const sala = salaInput.value;
+  const fecha = fechaInput.value;
+  const res = await fetch(`index.php/menu/obtener_reservas?sala=${sala}&fecha=${fecha}`);
+  const datos = await res.json();
+  const estados = {};
+  datos.forEach(r => {
+    const hora = r.hora.substring(0, 5); // "08:00:00" → "08:00"
+    estados[hora] = r.estado;
+  });
+  return estados;
+}
+
+
+    async function render() {
+  calendario.innerHTML = "";
+  const estados = await obtenerEstados();
+
+  console.log("📦 Estados obtenidos:", estados); // <-- 🔍 NUEVO
+
+  const tabla = document.createElement("table");
+  const thead = tabla.insertRow();
+  thead.innerHTML = "<th>Hora</th><th>Estado</th>";
+  horas.forEach(h => {
+    const fila = tabla.insertRow();
+    fila.insertCell().innerText = h;
+    const celda = fila.insertCell();
+    const estado = estados[h] || "libre";
+    celda.className = estado;
+    celda.innerText = estado.charAt(0).toUpperCase() + estado.slice(1);
+  });
+  calendario.appendChild(tabla);
+}
+
+
+    fechaInput.addEventListener("change", render);
+    salaInput.addEventListener("change", render);
+    window.onload = render;
+  </script>
+</body>
+</html>

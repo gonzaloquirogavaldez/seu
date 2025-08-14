@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendario del Centro Cultural UNSL</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+    th { background: #f2f2f2; }
+    .libre { background: #c8e6c9; }
+    .ocupado { background: #ffcdd2; }
+    .controles { margin-bottom: 15px; }
+    .reserva-btn {      
+      margin: 30px auto;
+      padding: 14px 28px;
+      background: linear-gradient(45deg, #42a5f5, #1e88e5);
+      color: white;
+      text-align: center;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .reserva-btn:hover {
+      background: linear-gradient(45deg, #1e88e5, #1565c0);
+    }
+  </style>
+</head>
+<body>
+  <h2>Calendario del Centro Cultural UNSL</h2>
+
+  <div class="controles">
+    <label for="sala">Sala:</label>
+    <select id="sala">
+      <option value="AUDITORIO">Auditorio Mauricio López</option>
+      <option value="MICROCINE">Microcine</option>
+    </select>
+    <label for="vista">Vista:</label>
+    <select id="vista">
+      <option value="dia">Día</option>
+      <option value="semana" selected>Semana</option>
+    </select>
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha" min="2025-01-01" max="2025-12-31">
+    <a class="reserva-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeBlrLdXsSvCO5wsMWetjz9S8lrt7wzk1cjb8zzg7RnIEsmQA/viewform" target="_blank">Solicitar Reserva</a>
+  </div>
+
+  
+
+  <div id="calendario"></div>
+
+  <script>
+    const horas = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+    const dias = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+    const calendario = document.getElementById("calendario");
+    const salaInput = document.getElementById("sala");
+    const fechaInput = document.getElementById("fecha");
+    const vistaInput = document.getElementById("vista");
+
+    window.onload = () => {
+      const hoy = new Date();
+      if (hoy.getFullYear() === 2025) {
+        fechaInput.value = hoy.toISOString().split("T")[0];
+      } else {
+        fechaInput.value = "2025-01-01";
+      }
+      render();
+    };
+
+    async function obtenerEstados(fechas) {
+      const sala = salaInput.value;
+      const resultado = {};
+      for (const f of fechas) {
+        const fStr = f.toISOString().split("T")[0];
+        const res = await fetch(`index.php/menu/obtener_reservas?sala=${sala}&fecha=${fStr}`);
+        const datos = await res.json();
+        resultado[fStr] = {};
+        datos.forEach(r => {
+          const hora = r.hora.substring(0,5);
+          resultado[fStr][hora] = r.estado;
+        });
+      }
+      return resultado;
+    }
+    function parseFechaLocal(valor) {
+      const partes = valor.split("-");
+      return new Date(parseInt(partes[0]), parseInt(partes[1]) - 1, parseInt(partes[2]));
+    }
+
+    async function render() {
+      const vista = vistaInput.value;
+      const fecha = parseFechaLocal(fechaInput.value);
+      calendario.innerHTML = "";
+
+      if (vista === "semana") {
+        const inicio = new Date(fecha);
+        inicio.setDate(fecha.getDate() - fecha.getDay());
+        const fechas = Array.from({ length: 7 }, (_, i) => new Date(inicio.getTime() + i * 86400000));
+        const estados = await obtenerEstados(fechas);
+
+        const tabla = document.createElement("table");
+        const thead = tabla.insertRow();
+        thead.innerHTML = "<th>Hora</th>" + fechas.map(f => `<th>${dias[f.getDay()]} ${f.getDate()}/${f.getMonth()+1}</th>`).join("");
+
+        horas.forEach(h => {
+          const fila = tabla.insertRow();
+          fila.insertCell().innerText = h;
+          fechas.forEach(f => {
+            const fechaKey = f.toISOString().split("T")[0];
+            const estado = (estados[fechaKey] && estados[fechaKey][h]) || "libre";
+            const celda = fila.insertCell();
+            celda.className = estado;
+            celda.innerText = estado.charAt(0).toUpperCase() + estado.slice(1);
+          });
+        });
+
+        calendario.appendChild(tabla);
+      } else {
+        const fechaKey = fecha.toISOString().split("T")[0];
+        const estados = await obtenerEstados([fecha]);
+        const tabla = document.createElement("table");
+        const thead = tabla.insertRow();
+        thead.innerHTML = `<th>Hora</th><th>${dias[fecha.getDay()]} ${fecha.getDate()}/${fecha.getMonth()+1}</th>`;
+
+        horas.forEach(h => {
+          const fila = tabla.insertRow();
+          fila.insertCell().innerText = h;
+          const estado = (estados[fechaKey] && estados[fechaKey][h]) || "libre";
+          const celda = fila.insertCell();
+          celda.className = estado;
+          celda.innerText = estado.charAt(0).toUpperCase() + estado.slice(1);
+        });
+
+        calendario.appendChild(tabla);
+      }
+    }
+
+    fechaInput.addEventListener("change", render);
+    salaInput.addEventListener("change", render);
+    vistaInput.addEventListener("change", render);
+  </script>
+</body>
+</html>
